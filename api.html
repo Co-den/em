@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>API | EMIRATESWAP</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        body {
+            padding-top: 64px;
+            background: #000;
+        }
+
+        .page-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 40px 100px;
+        }
+
+        /* ── Hero ── */
+        .api-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .api-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(34, 197, 94, .1);
+            border: 1px solid rgba(34, 197, 94, .2);
+            border-radius: 100px;
+            padding: 5px 14px;
+            font-size: 12px;
+            color: #22c55e;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .api-hero h1 {
+            font-size: clamp(30px, 4vw, 50px);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+            color: #fff;
+        }
+
+        .api-hero p {
+            font-size: 15px;
+            color: #888;
+            line-height: 1.7;
+            margin-bottom: 32px;
+            max-width: 460px;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-green {
+            background: #22c55e;
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background .15s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-green:hover {
+            background: #16a34a;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #2a2a2a;
+            color: #ccc;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 12px 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all .15s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline:hover {
+            border-color: #444;
+            color: #fff;
+        }
+
+        /* Code block in hero */
+        .api-code-window {
+            background: #0a0a0a;
+            border: 1px solid #1e1e1e;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .api-code-bar {
+            background: #111;
+            border-bottom: 1px solid #1a1a1a;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .api-code-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .api-code-dot.red {
+            background: #ef4444;
+        }
+
+        .api-code-dot.yel {
+            background: #f0b90b;
+        }
+
+        .api-code-dot.grn {
+            background: #22c55e;
+        }
+
+        .api-code-title {
+            font-size: 12px;
+            color: #555;
+            margin-left: auto;
+            margin-right: auto;
+            font-family: monospace;
+        }
+
+        .api-code-body {
+            padding: 24px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+
+        .c-gray {
+            color: #555;
+        }
+
+        .c-green {
+            color: #22c55e;
+        }
+
+        .c-blue {
+            color: #60a5fa;
+        }
+
+        .c-purple {
+            color: #c084fc;
+        }
+
+        .c-orange {
+            color: #fb923c;
+        }
+
+        .c-white {
+            color: #e5e7eb;
+        }
+
+        .c-yellow {
+            color: #fbbf24;
+        }
+
+        /* ── Section labels ── */
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #22c55e;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 12px;
+            letter-spacing: -.5px;
+        }
+
+        .section-sub {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 48px;
+            max-width: 560px;
+        }
+
+        /* ── Feature cards ── */
+        .feat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 80px;
+        }
+
+        .feat-card {
+            background: #0d0d0d;
+            border: 1px solid #1e1e1e;
+            border-radius: 14px;
+            padding: 28px;
+            transition: border-color .2s;
+        }
+
+        .feat-card:hover {
+            border-color: #22c55e;
+        }
+
+        .feat-icon {
+            width: 46px;
+            height: 46px;
+            background: rgba(34, 197, 94, .1);
+            border: 1px solid rgba(34, 197, 94, .15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .feat-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: #22c55e;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+        }
+
+        .feat-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .feat-desc {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.65;
+        }
+
+        /* ── Endpoints ── */
+        .endpoints-wrap {
+            margin-bottom: 80px;
+        }
+
+        .endpoint-group {
+            margin-bottom: 32px;
+        }
+
+        .endpoint-group-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .endpoint-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 18px;
+            background: #0a0a0a;
+            border: 1px solid #141414;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: border-color .15s;
+        }
+
+        .endpoint-row:hover {
+            border-color: #2a2a2a;
+        }
+
+        .ep-method {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 5px;
+            flex-shrink: 0;
+            margin-top: 1px;
+            font-family: monospace;
+            letter-spacing: .5px;
+        }
+
+        .ep-get {
+            background: rgba(34, 197, 94, .15);
+            color: #22c55e;
+        }
+
+        .ep-post {
+            background: rgba(96, 165, 250, .15);
+            color: #60a5fa;
+        }
+
+        .ep-del {
+            background: rgba(239, 68, 68, .15);
+            color: #ef4444;
+        }
+
+        .ep-path {
+            font-family: monospace;
+            font-size: 13px;
+            color: #ccc;
+            flex: 1;
+        }
+
+        .ep-desc {
+            font-size: 12px;
+            color: #555;
+            margin-top: 3px;
+        }
+
+        /* ── SDKs ── */
+        .sdk-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 80px;
+        }
+
+        .sdk-card {
+            background: #0d0d0d;
+            border: 1px solid #1e1e1e;
+            border-radius: 12px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            text-align: center;
+            transition: border-color .2s;
+            cursor: pointer;
+        }
+
+        .sdk-card:hover {
+            border-color: #22c55e;
+        }
+
+        .sdk-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .sdk-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .sdk-label {
+            font-size: 11px;
+            color: #555;
+        }
+
+        .sdk-badge {
+            background: rgba(34, 197, 94, .1);
+            border: 1px solid rgba(34, 197, 94, .2);
+            color: #22c55e;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        /* ── Rate limits table ── */
+        .rate-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 80px;
+        }
+
+        .rate-table thead tr {
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .rate-table th {
+            text-align: left;
+            padding: 12px 16px;
+            font-size: 12px;
+            color: #555;
+            font-weight: 400;
+        }
+
+        .rate-table tbody tr {
+            border-bottom: 1px solid #0a0a0a;
+        }
+
+        .rate-table td {
+            padding: 14px 16px;
+            font-size: 13px;
+            color: #ccc;
+            vertical-align: middle;
+        }
+
+        .plan-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .plan-free {
+            background: #111;
+            color: #888;
+            border: 1px solid #222;
+        }
+
+        .plan-pro {
+            background: rgba(34, 197, 94, .1);
+            color: #22c55e;
+            border: 1px solid rgba(34, 197, 94, .2);
+        }
+
+        .plan-ent {
+            background: rgba(96, 165, 250, .1);
+            color: #60a5fa;
+            border: 1px solid rgba(96, 165, 250, .2);
+        }
+
+        /* ── CTA ── */
+        .api-cta {
+            background: linear-gradient(135deg, #0d1a0d, #0d0d0d);
+            border: 1px solid #1e3a1e;
+            border-radius: 16px;
+            padding: 56px;
+            text-align: center;
+        }
+
+        .api-cta h2 {
+            font-size: 30px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .api-cta p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 28px;
+        }
+
+        .api-cta .btn-row {
+            justify-content: center;
+        }
+
+        /* ── Responsive ── */
+        @media(max-width:960px) {
+            .api-hero {
+                grid-template-columns: 1fr;
+            }
+
+            .feat-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .sdk-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width:600px) {
+            .feat-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sdk-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── NAVBAR ── -->
+    <div id="navbar-container">
+        <nav class="navbar" id="navbar-home">
+            <a class="nav-logo" href="index.html">
+                <span class="nav-logo-icon">
+                    <svg viewBox="0 0 44 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="13" cy="13" r="11" stroke="#fff" stroke-width="3.5" />
+                        <circle cx="31" cy="13" r="11" stroke="#fff" stroke-width="3.5" />
+                    </svg>
+                </span>
+                <span class="nav-logo-name">EMIRATESWAP</span>
+            </a>
+
+            <div class="nav-links">
+                <div class="nav-item" data-has-dropdown>
+                    <span class="nav-item-label">Trading <span class="caret">▾</span></span>
+                    <div class="nav-dropdown nav-dropdown--rich">
+                        <a href="market.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <line x1="4" y1="16" x2="4" y2="10" />
+                                    <line x1="10" y1="16" x2="10" y2="4" />
+                                    <line x1="16" y1="16" x2="16" y2="8" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Markets</span><span
+                                    class="nd-desc">View the
+                                    latest crypto prices and volume</span></span></a>
+                        <a href="swap.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <circle cx="10" cy="10" r="7" />
+                                    <circle cx="10" cy="10" r="2.5" fill="#22c55e" stroke="none" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Swap</span><span
+                                    class="nd-desc">Quick conversion,
+                                    zero trading fees, no slippage</span></span></a>
+                        <a href="spot.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <circle cx="10" cy="10" r="7" />
+                                    <line x1="7" y1="10" x2="13" y2="10" />
+                                    <line x1="10" y1="7" x2="10" y2="13" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Spot</span><span
+                                    class="nd-desc">Buy and sell
+                                    crypto with ease</span></span></a>
+                        <a href="futures.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M10 2l2.4 4.8 5.3.8-3.85 3.75.91 5.3L10 14.1l-4.76 2.55.91-5.3L2.3 7.6l5.3-.8z" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Margin</span><span
+                                    class="nd-desc">Trade with
+                                    leverage</span></span></a>
+                        <a href="tournament.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20"
+                                    fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path
+                                        d="M10 2l2.4 4.8 5.3.8-3.85 3.75.91 5.3L10 14.1l-4.76 2.55.91-5.3L2.3 7.6l5.3-.8z" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Tournament</span><span
+                                    class="nd-desc">Increase
+                                    your trading volume</span></span>
+                        </a>
+                    </div>
+                </div>
+                <div class="nav-item" data-has-dropdown>
+                    <span class="nav-item-label">Futures <span class="caret">▾</span></span>
+                    <div class="nav-dropdown nav-dropdown--rich">
+                        <a href="usdt-futures.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20"
+                                    fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polyline points="2,14 7,9 11,12 18,5" />
+                                    <polyline points="14,5 18,5 18,9" />
+                                </svg></span><span class="nd-text"><span class="nd-title">USDT-M Futures</span><span
+                                    class="nd-desc">Linear
+                                    perpetual &amp; delivery contracts</span></span></a>
+                        <a href="coin-futures.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20"
+                                    fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <circle cx="10" cy="10" r="7" />
+                                    <polyline points="10,6 10,10 13,13" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Coin-M Futures</span><span
+                                    class="nd-desc">Inverse
+                                    perpetual &amp; delivery contracts</span></span></a>
+                        <a href="options.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <rect x="3" y="8" width="14" height="9" rx="1.5" />
+                                    <path d="M7 8V6a3 3 0 0 1 6 0v2" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Options</span><span
+                                    class="nd-desc">European-style
+                                    BTC &amp; ETH options</span></span></a>
+                    </div>
+                </div>
+                <div class="nav-item" data-has-dropdown>
+                    <span class="nav-item-label">Tools <span class="caret">▾</span></span>
+                    <div class="nav-dropdown nav-dropdown--rich">
+                        <a href="tradingbot.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20"
+                                    fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <rect x="3" y="3" width="6" height="6" rx="1" />
+                                    <rect x="11" y="3" width="6" height="6" rx="1" />
+                                    <rect x="3" y="11" width="6" height="6" rx="1" />
+                                    <rect x="11" y="11" width="6" height="6" rx="1" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Trading Bot</span><span
+                                    class="nd-desc">Automate
+                                    your trading strategy 24/7</span></span></a>
+                        <a href="copy-trading.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20"
+                                    fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <circle cx="7" cy="10" r="4" />
+                                    <circle cx="13" cy="10" r="4" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Copy Trading</span><span
+                                    class="nd-desc">Follow
+                                    and copy top traders automatically</span></span></a>
+                        <a href="api.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <rect x="2" y="4" width="16" height="12" rx="2" />
+                                    <polyline points="2,7 10,12 18,7" />
+                                </svg></span><span class="nd-text"><span class="nd-title">API</span><span
+                                    class="nd-desc">Build and
+                                    integrate with our REST API</span></span>
+                        </a>
+                    </div>
+                </div>
+                <div class="nav-item" data-has-dropdown>
+                    <span class="nav-item-label">Earn <span class="caret">▾</span></span>
+                    <div class="nav-dropdown nav-dropdown--rich">
+                        <a href="staking.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <circle cx="10" cy="10" r="7" />
+                                    <polyline points="10,6 10,10 13,13" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Staking</span><span
+                                    class="nd-desc">Stake assets
+                                    and earn passive rewards</span></span></a>
+                        <a href="savings.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <rect x="2" y="5" width="16" height="12" rx="2" />
+                                    <line x1="2" y1="9" x2="18" y2="9" />
+                                    <line x1="6" y1="14" x2="8" y2="14" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Savings</span><span
+                                    class="nd-desc">Flexible and
+                                    fixed savings plans</span></span></a>
+                        <a href="launchpad.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20"
+                                    fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polygon
+                                        points="10,2 12.5,7.5 18.5,8.5 14.25,12.6 15.3,18.5 10,15.6 4.7,18.5 5.75,12.6 1.5,8.5 7.5,7.5" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Launchpad</span><span
+                                    class="nd-desc">Participate
+                                    in new token launches</span></span></a>
+                    </div>
+                </div>
+                <div class="nav-item" data-has-dropdown>
+                    <span class="nav-item-label">Documentation <span class="caret">▾</span></span>
+                    <div class="nav-dropdown nav-dropdown--rich">
+                        <a href="api.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <rect x="4" y="2" width="12" height="16" rx="1.5" />
+                                    <line x1="7" y1="7" x2="13" y2="7" />
+                                    <line x1="7" y1="10" x2="13" y2="10" />
+                                    <line x1="7" y1="13" x2="11" y2="13" />
+                                </svg></span><span class="nd-text"><span class="nd-title">API Docs</span><span
+                                    class="nd-desc">Full REST
+                                    &amp; WebSocket API reference</span></span></a>
+                        <a href="user-guide.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20"
+                                    fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <circle cx="10" cy="10" r="7" />
+                                    <line x1="10" y1="9" x2="10" y2="14" />
+                                    <circle cx="10" cy="6.5" r="0.8" fill="#22c55e" stroke="none" />
+                                </svg></span><span class="nd-text"><span class="nd-title">User Guide</span><span
+                                    class="nd-desc">Step-by-step tutorials and guides</span></span></a>
+                        <a href="whitepaper.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20"
+                                    fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <rect x="3" y="2" width="14" height="16" rx="1.5" />
+                                    <line x1="6" y1="6" x2="14" y2="6" />
+                                    <line x1="6" y1="9" x2="14" y2="9" />
+                                    <line x1="6" y1="12" x2="11" y2="12" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Whitepaper</span><span
+                                    class="nd-desc">Read the
+                                    EMIRATESWAP whitepaper</span></span></a>
+                    </div>
+                </div>
+                <a class="nav-card-item" href="overview.html">
+                    <span class="nav-card-badge"><svg viewBox="0 0 18 12" fill="none">
+                            <rect x="0.5" y="0.5" width="17" height="11" rx="2" stroke="#fff" stroke-width="1.2" />
+                            <rect x="1.5" y="4" width="5" height="3" rx="0.5" fill="#fff" />
+                        </svg></span>
+                    Our card <span class="caret">▾</span>
+                </a>
+            </div>
+
+            <div class="nav-right" id="nav-right">
+
+                <!-- LOGGED OUT (shown by default) -->
+                <div id="nav-auth-buttons" style="display:flex; align-items:center; gap:14px;">
+                    <a class="btn-login" href="login.html">Log In</a>
+                    <a class="btn-signup" href="signup.html">Sign Up</a>
+                </div>
+
+                <!-- LOGGED IN (hidden by default) -->
+                <div id="nav-user-panel" style="display:none;">
+                    <div class="profile-dropdown">
+                        <div class="profile-avatar">
+                            <img src="https://i.pravatar.cc/100" alt="User" />
+                        </div>
+                        <div class="profile-menu">
+                            <div class="profile-section">
+                                <div class="profile-email" id="nav-user-email">johndoe@gmail.com</div>
+                                <div class="profile-uid">UID: 87452196</div>
+                                <div class="profile-status-row">
+                                    <span class="profile-badge vip">VIP</span>
+                                    <span class="profile-badge unverified">Unverified</span>
+                                </div>
+                            </div>
+                            <div class="profile-section">
+                                <a href="overview.html" class="profile-link">Wallet</a>
+                                <a href="#" class="profile-link">Settings</a>
+                                <a href="#" class="profile-link">Security</a>
+                                <a href="#" class="profile-link">Identity Verification</a>
+                                <a href="#" class="profile-link">Referral Program</a>
+                                <a href="#" class="profile-link">API Management</a>
+                            </div>
+                            <div class="profile-section">
+                                <a href="#" class="profile-link logout">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- HAMBURGER -->
+            <button class="nav-hamburger" id="nav-hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </div>
+
+    <div class="page-wrap">
+
+        <!-- ── HERO ── -->
+        <div class="api-hero">
+            <div>
+                <div class="api-badge">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="#22c55e">
+                        <circle cx="6" cy="6" r="6" />
+                    </svg>
+                    Developer API
+                </div>
+                <h1>Build on<br />EMIRATESWAP</h1>
+                <p>Powerful REST and WebSocket APIs giving you full programmatic access to markets, trading, account
+                    data, and order management — at ultra-low latency.</p>
+                <div class="btn-row">
+                    <a href="signup.html" class="btn-green">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round">
+                            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                            <polyline points="10 17 15 12 10 7" />
+                            <line x1="15" y1="12" x2="3" y2="12" />
+                        </svg>
+                        Get API Key
+                    </a>
+                    <a href="#endpoints" class="btn-outline">View Endpoints</a>
+                </div>
+            </div>
+
+            <!-- Code sample window -->
+            <div class="api-code-window">
+                <div class="api-code-bar">
+                    <span class="api-code-dot red"></span>
+                    <span class="api-code-dot yel"></span>
+                    <span class="api-code-dot grn"></span>
+                    <span class="api-code-title">GET /api/v1/ticker/price</span>
+                </div>
+                <div class="api-code-body">
+                    <div><span class="c-gray">// Fetch BTC/USDT ticker price</span></div>
+                    <div><span class="c-blue">const</span> <span class="c-white">response</span> <span
+                            class="c-white">=</span> <span class="c-blue">await</span> <span
+                            class="c-yellow">fetch</span><span class="c-white">(</span></div>
+                    <div>&nbsp;&nbsp;<span class="c-green">'https://api.emirateswap.io/v1/ticker'</span><span
+                            class="c-white">,</span></div>
+                    <div>&nbsp;&nbsp;<span class="c-white">{</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-purple">headers</span><span class="c-white">:</span>
+                        <span class="c-white">{</span>
+                    </div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-green">'X-API-KEY'</span><span
+                            class="c-white">:</span> <span class="c-orange">process</span><span
+                            class="c-white">.</span><span class="c-orange">env</span><span class="c-white">.</span><span
+                            class="c-white">API_KEY</span></div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-white">}</span></div>
+                    <div>&nbsp;&nbsp;<span class="c-white">}</span></div>
+                    <div><span class="c-white">);</span></div>
+                    <div>&nbsp;</div>
+                    <div><span class="c-blue">const</span> <span class="c-white">data</span> <span
+                            class="c-white">=</span> <span class="c-blue">await</span> <span
+                            class="c-white">response.</span><span class="c-yellow">json</span><span
+                            class="c-white">();</span></div>
+                    <div>&nbsp;</div>
+                    <div><span class="c-gray">// Response</span></div>
+                    <div><span class="c-white">{</span></div>
+                    <div>&nbsp;&nbsp;<span class="c-green">"symbol"</span><span class="c-white">:</span> <span
+                            class="c-green">"BTCUSDT"</span><span class="c-white">,</span></div>
+                    <div>&nbsp;&nbsp;<span class="c-green">"price"</span><span class="c-white">:</span> <span
+                            class="c-orange">"80533.02"</span><span class="c-white">,</span></div>
+                    <div>&nbsp;&nbsp;<span class="c-green">"change24h"</span><span class="c-white">:</span> <span
+                            class="c-orange">"0.23"</span></div>
+                    <div><span class="c-white">}</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── FEATURES ── -->
+        <div style="margin-bottom:40px;">
+            <div class="section-label">Capabilities</div>
+            <h2 class="section-h2">Everything You Need to Build</h2>
+            <p class="section-sub">Full market data, trading execution, account management, and real-time streams — all
+                in one API.</p>
+        </div>
+        <div class="feat-grid">
+            <div class="feat-card">
+                <div class="feat-icon"><svg viewBox="0 0 24 24">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                    </svg></div>
+                <div class="feat-title">Market Data</div>
+                <div class="feat-desc">Real-time ticker prices, order books, candlestick history, and 24h stats for all
+                    trading pairs.</div>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon"><svg viewBox="0 0 24 24">
+                        <rect x="2" y="3" width="20" height="14" rx="2" />
+                        <line x1="8" y1="21" x2="16" y2="21" />
+                        <line x1="12" y1="17" x2="12" y2="21" />
+                    </svg></div>
+                <div class="feat-title">WebSocket Streams</div>
+                <div class="feat-desc">Subscribe to live order book updates, trade streams, and user data events with
+                    sub-millisecond latency.</div>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon"><svg viewBox="0 0 24 24">
+                        <line x1="12" y1="5" x2="12" y2="19" />
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg></div>
+                <div class="feat-title">Order Management</div>
+                <div class="feat-desc">Place, cancel, and query limit, market, stop-limit, and OCO orders
+                    programmatically in real time.</div>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon"><svg viewBox="0 0 24 24">
+                        <rect x="3" y="11" width="18" height="11" rx="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg></div>
+                <div class="feat-title">Secure Auth</div>
+                <div class="feat-desc">HMAC-SHA256 request signing, IP whitelisting, and granular permission scopes for
+                    every API key.</div>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon"><svg viewBox="0 0 24 24">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg></div>
+                <div class="feat-title">Account & Wallet</div>
+                <div class="feat-desc">Query balances, trade history, deposit/withdrawal records, and account status via
+                    secure endpoints.</div>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon"><svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                    </svg></div>
+                <div class="feat-title">99.9% Uptime SLA</div>
+                <div class="feat-desc">Enterprise-grade infrastructure with redundant data centres and guaranteed uptime
+                    SLA for Pro and Enterprise plans.</div>
+            </div>
+        </div>
+
+        <!-- ── ENDPOINTS ── -->
+        <div id="endpoints" style="margin-bottom:36px;">
+            <div class="section-label">Reference</div>
+            <h2 class="section-h2">API Endpoints</h2>
+            <p class="section-sub">Base URL: <code
+                    style="color:#22c55e;background:#0a0a0a;padding:2px 8px;border-radius:4px;font-size:13px;">https://api.emirateswap.io/v1</code>
+            </p>
+        </div>
+        <div class="endpoints-wrap">
+
+            <div class="endpoint-group">
+                <div class="endpoint-group-title">Market Data</div>
+                <div class="endpoint-row"><span class="ep-method ep-get">GET</span>
+                    <div>
+                        <div class="ep-path">/ticker/price</div>
+                        <div class="ep-desc">Latest price for one or all symbols</div>
+                    </div>
+                </div>
+                <div class="endpoint-row"><span class="ep-method ep-get">GET</span>
+                    <div>
+                        <div class="ep-path">/ticker/24hr</div>
+                        <div class="ep-desc">24-hour rolling statistics for a symbol</div>
+                    </div>
+                </div>
+                <div class="endpoint-row"><span class="ep-method ep-get">GET</span>
+                    <div>
+                        <div class="ep-path">/depth</div>
+                        <div class="ep-desc">Order book depth for a symbol</div>
+                    </div>
+                </div>
+                <div class="endpoint-row"><span class="ep-method ep-get">GET</span>
+                    <div>
+                        <div class="ep-path">/klines</div>
+                        <div class="ep-desc">Candlestick / OHLCV data</div>
+                    </div>
+                </div>
+                <div class="endpoint-row"><span class="ep-method ep-get">GET</span>
+                    <div>
+                        <div class="ep-path">/trades</div>
+                        <div class="ep-desc">Recent public trades</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint-group">
+                <div class="endpoint-group-title">Orders</div>
+                <div class="endpoint-row"><span class="ep-method ep-post">POST</span>
+                    <div>
+                        <div class="ep-path">/order</div>
+                        <div class="ep-desc">Place a new order (limit, market, stop-limit)</div>
+                    </div>
+                </div>
+                <div class="endpoint-row"><span class="ep-method ep-del">DEL</span>
+                    <div>
+                        <div class="ep-path">/order</div>
+                        <div class="ep-desc">Cancel an active order by order ID</div>
+                    </div>
+                </div>
+                <div class="endpoint-row"><span class="ep-method ep-get">GET</span>
+                    <div>
+                        <div class="ep-path">/order</div>
+                        <div class="ep-desc">Query the status of a specific order</div>
+                    </div>
+                </div>
+                <div class="endpoint-row"><span class="ep-method ep-get">GET</span>
+                    <div>
+                        <div class="ep-path">/openOrders</div>
+                        <div class="ep-desc">List all currently open orders</div>
+                    </div>
+                </div>
+                <div class="endpoint-row"><span class="ep-method ep-del">DEL</span>
+                    <div>
+                        <div class="ep-path">/openOrders</div>
+                        <div class="ep-desc">Cancel all open orders for a symbol</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint-group">
+                <div class="endpoint-group-title">Account</div>
+                <div class="endpoint-row"><span class="ep-method ep-get">GET</span>
+                    <div>
+                        <div class="ep-path">/account</div>
+                        <div class="ep-desc">Account information and current balances</div>
+                    </div>
+                </div>
+                <div class="endpoint-row"><span class="ep-method ep-get">GET</span>
+                    <div>
+                        <div class="ep-path">/myTrades</div>
+                        <div class="ep-desc">Trade history for a specific symbol</div>
+                    </div>
+                </div>
+                <div class="endpoint-row"><span class="ep-method ep-get">GET</span>
+                    <div>
+                        <div class="ep-path">/capital/deposit/history</div>
+                        <div class="ep-desc">Deposit history records</div>
+                    </div>
+                </div>
+                <div class="endpoint-row"><span class="ep-method ep-post">POST</span>
+                    <div>
+                        <div class="ep-path">/capital/withdraw/apply</div>
+                        <div class="ep-desc">Submit a withdrawal request</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint-group">
+                <div class="endpoint-group-title">WebSocket Streams</div>
+                <div class="endpoint-row"><span class="ep-method ep-get"
+                        style="background:rgba(251,191,36,.15);color:#fbbf24;">WS</span>
+                    <div>
+                        <div class="ep-path">wss://stream.emirateswap.io/ws/&lt;symbol&gt;@trade</div>
+                        <div class="ep-desc">Real-time trade stream for a symbol</div>
+                    </div>
+                </div>
+                <div class="endpoint-row"><span class="ep-method ep-get"
+                        style="background:rgba(251,191,36,.15);color:#fbbf24;">WS</span>
+                    <div>
+                        <div class="ep-path">wss://stream.emirateswap.io/ws/&lt;symbol&gt;@depth</div>
+                        <div class="ep-desc">Live order book diff stream</div>
+                    </div>
+                </div>
+                <div class="endpoint-row"><span class="ep-method ep-get"
+                        style="background:rgba(251,191,36,.15);color:#fbbf24;">WS</span>
+                    <div>
+                        <div class="ep-path">wss://stream.emirateswap.io/ws/&lt;listenKey&gt;</div>
+                        <div class="ep-desc">User data stream (orders, balances, trades)</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ── SDKs ── -->
+        <div style="margin-bottom:36px;">
+            <div class="section-label">SDKs</div>
+            <h2 class="section-h2">Official Client Libraries</h2>
+            <p class="section-sub">Get started faster with our officially maintained SDKs.</p>
+        </div>
+        <div class="sdk-grid">
+            <div class="sdk-card">
+                <div class="sdk-logo" style="background:#1a1a2a;">🟨</div>
+                <div class="sdk-name">JavaScript</div>
+                <div class="sdk-label">Node.js / Browser</div>
+                <span class="sdk-badge">Official</span>
+            </div>
+            <div class="sdk-card">
+                <div class="sdk-logo" style="background:#1a2a1a;">🐍</div>
+                <div class="sdk-name">Python</div>
+                <div class="sdk-label">3.8+</div>
+                <span class="sdk-badge">Official</span>
+            </div>
+            <div class="sdk-card">
+                <div class="sdk-logo" style="background:#1a1a2a;">🦫</div>
+                <div class="sdk-name">Go</div>
+                <div class="sdk-label">1.18+</div>
+                <span class="sdk-badge">Official</span>
+            </div>
+            <div class="sdk-card">
+                <div class="sdk-logo" style="background:#2a1a1a;">☕</div>
+                <div class="sdk-name">Java</div>
+                <div class="sdk-label">JDK 11+</div>
+                <span class="sdk-badge">Official</span>
+            </div>
+        </div>
+
+        <!-- ── RATE LIMITS ── -->
+        <div style="margin-bottom:28px;">
+            <div class="section-label">Limits</div>
+            <h2 class="section-h2">Rate Limits by Plan</h2>
+        </div>
+        <table class="rate-table">
+            <thead>
+                <tr>
+                    <th>Plan</th>
+                    <th>Requests / min</th>
+                    <th>Orders / sec</th>
+                    <th>WebSocket streams</th>
+                    <th>Support</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="plan-badge plan-free">Free</span></td>
+                    <td>120</td>
+                    <td>5</td>
+                    <td>5</td>
+                    <td>Community</td>
+                </tr>
+                <tr>
+                    <td><span class="plan-badge plan-pro">Pro</span></td>
+                    <td>1,200</td>
+                    <td>50</td>
+                    <td>50</td>
+                    <td>Priority email</td>
+                </tr>
+                <tr>
+                    <td><span class="plan-badge plan-ent">Enterprise</span></td>
+                    <td>Unlimited</td>
+                    <td>Unlimited</td>
+                    <td>Unlimited</td>
+                    <td>Dedicated SLA</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- ── CTA ── -->
+        <div class="api-cta">
+            <h2>Start building today</h2>
+            <p>Create a free account to generate your API key and get full access to the documentation.</p>
+            <div class="btn-row">
+                <a href="signup.html" class="btn-green">Get Your API Key</a>
+                <a href="#endpoints" class="btn-outline">Browse Endpoints</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="live-support">
+        <div class="ls-icon"><svg viewBox="0 0 24 24">
+                <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
+            </svg></div>
+        <span>Live support</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

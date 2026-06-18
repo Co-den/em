@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Launchpad | EMIRATESWAP</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        body {
+            padding-top: 64px;
+            background: #000000;
+        }
+
+        .page-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 60px 100px;
+        }
+
+        .page-header {
+            margin-bottom: 80px;
+        }
+
+        .page-label {
+            display: inline-block;
+            font-size: 11px;
+            color: #22c55e;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .page-header h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+
+        .page-header p {
+            font-size: 16px;
+            color: #888888;
+            line-height: 1.6;
+            max-width: 600px;
+        }
+
+        .content {
+            display: grid;
+            gap: 48px;
+        }
+
+        .content-section {
+            display: grid;
+            gap: 24px;
+        }
+
+        .content-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .content-section ul {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            list-style: none;
+        }
+
+        .content-section li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 15px;
+            color: #cccccc;
+            line-height: 1.6;
+        }
+
+        .content-section li::before {
+            content: "▸";
+            color: #22c55e;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .content-section p {
+            font-size: 15px;
+            color: #cccccc;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 768px) {
+            .page-wrapper {
+                padding: 60px 24px 80px;
+            }
+
+            .page-header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="navbar-container">
+        <nav class="navbar" id="navbar-home">
+            <a class="nav-logo" href="index.html">
+                <span class="nav-logo-icon">
+                    <svg viewBox="0 0 44 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="13" cy="13" r="11" stroke="#fff" stroke-width="3.5" />
+                        <circle cx="31" cy="13" r="11" stroke="#fff" stroke-width="3.5" />
+                    </svg>
+                </span>
+                <span class="nav-logo-name">EMIRATESWAP</span>
+            </a>
+
+            <div class="nav-links">
+                <div class="nav-item" data-has-dropdown>
+                    <span class="nav-item-label">Trading <span class="caret">▾</span></span>
+                    <div class="nav-dropdown nav-dropdown--rich">
+                        <a href="market.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <line x1="4" y1="16" x2="4" y2="10" />
+                                    <line x1="10" y1="16" x2="10" y2="4" />
+                                    <line x1="16" y1="16" x2="16" y2="8" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Markets</span><span
+                                    class="nd-desc">View the
+                                    latest crypto prices and volume</span></span></a>
+                        <a href="swap.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <circle cx="10" cy="10" r="7" />
+                                    <circle cx="10" cy="10" r="2.5" fill="#22c55e" stroke="none" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Swap</span><span
+                                    class="nd-desc">Quick conversion,
+                                    zero trading fees, no slippage</span></span></a>
+                        <a href="spot.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <circle cx="10" cy="10" r="7" />
+                                    <line x1="7" y1="10" x2="13" y2="10" />
+                                    <line x1="10" y1="7" x2="10" y2="13" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Spot</span><span
+                                    class="nd-desc">Buy and sell
+                                    crypto with ease</span></span></a>
+                        <a href="futures.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M10 2l2.4 4.8 5.3.8-3.85 3.75.91 5.3L10 14.1l-4.76 2.55.91-5.3L2.3 7.6l5.3-.8z" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Margin</span><span
+                                    class="nd-desc">Trade with
+                                    leverage</span></span></a>
+                        <a href="tournament.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20"
+                                    fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path
+                                        d="M10 2l2.4 4.8 5.3.8-3.85 3.75.91 5.3L10 14.1l-4.76 2.55.91-5.3L2.3 7.6l5.3-.8z" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Tournament</span><span
+                                    class="nd-desc">Increase
+                                    your trading volume</span></span>
+                        </a>
+                    </div>
+                </div>
+                <div class="nav-item" data-has-dropdown>
+                    <span class="nav-item-label">Futures <span class="caret">▾</span></span>
+                    <div class="nav-dropdown nav-dropdown--rich">
+                        <a href="usdt-futures.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20"
+                                    fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polyline points="2,14 7,9 11,12 18,5" />
+                                    <polyline points="14,5 18,5 18,9" />
+                                </svg></span><span class="nd-text"><span class="nd-title">USDT-M Futures</span><span
+                                    class="nd-desc">Linear
+                                    perpetual &amp; delivery contracts</span></span></a>
+                        <a href="coin-futures.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20"
+                                    fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <circle cx="10" cy="10" r="7" />
+                                    <polyline points="10,6 10,10 13,13" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Coin-M Futures</span><span
+                                    class="nd-desc">Inverse
+                                    perpetual &amp; delivery contracts</span></span></a>
+                        <a href="options.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <rect x="3" y="8" width="14" height="9" rx="1.5" />
+                                    <path d="M7 8V6a3 3 0 0 1 6 0v2" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Options</span><span
+                                    class="nd-desc">European-style
+                                    BTC &amp; ETH options</span></span></a>
+                    </div>
+                </div>
+                <div class="nav-item" data-has-dropdown>
+                    <span class="nav-item-label">Tools <span class="caret">▾</span></span>
+                    <div class="nav-dropdown nav-dropdown--rich">
+                        <a href="tradingbot.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20"
+                                    fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <rect x="3" y="3" width="6" height="6" rx="1" />
+                                    <rect x="11" y="3" width="6" height="6" rx="1" />
+                                    <rect x="3" y="11" width="6" height="6" rx="1" />
+                                    <rect x="11" y="11" width="6" height="6" rx="1" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Trading Bot</span><span
+                                    class="nd-desc">Automate
+                                    your trading strategy 24/7</span></span></a>
+                        <a href="copy-trading.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20"
+                                    fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <circle cx="7" cy="10" r="4" />
+                                    <circle cx="13" cy="10" r="4" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Copy Trading</span><span
+                                    class="nd-desc">Follow
+                                    and copy top traders automatically</span></span></a>
+                        <a href="api.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <rect x="2" y="4" width="16" height="12" rx="2" />
+                                    <polyline points="2,7 10,12 18,7" />
+                                </svg></span><span class="nd-text"><span class="nd-title">API</span><span
+                                    class="nd-desc">Build and
+                                    integrate with our REST API</span></span>
+                        </a>
+                    </div>
+                </div>
+                <div class="nav-item" data-has-dropdown>
+                    <span class="nav-item-label">Earn <span class="caret">▾</span></span>
+                    <div class="nav-dropdown nav-dropdown--rich">
+                        <a href="staking.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <circle cx="10" cy="10" r="7" />
+                                    <polyline points="10,6 10,10 13,13" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Staking</span><span
+                                    class="nd-desc">Stake assets
+                                    and earn passive rewards</span></span></a>
+                        <a href="savings.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <rect x="2" y="5" width="16" height="12" rx="2" />
+                                    <line x1="2" y1="9" x2="18" y2="9" />
+                                    <line x1="6" y1="14" x2="8" y2="14" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Savings</span><span
+                                    class="nd-desc">Flexible and
+                                    fixed savings plans</span></span></a>
+                        <a href="launchpad.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20"
+                                    fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polygon
+                                        points="10,2 12.5,7.5 18.5,8.5 14.25,12.6 15.3,18.5 10,15.6 4.7,18.5 5.75,12.6 1.5,8.5 7.5,7.5" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Launchpad</span><span
+                                    class="nd-desc">Participate
+                                    in new token launches</span></span></a>
+                    </div>
+                </div>
+                <div class="nav-item" data-has-dropdown>
+                    <span class="nav-item-label">Documentation <span class="caret">▾</span></span>
+                    <div class="nav-dropdown nav-dropdown--rich">
+                        <a href="api.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <rect x="4" y="2" width="12" height="16" rx="1.5" />
+                                    <line x1="7" y1="7" x2="13" y2="7" />
+                                    <line x1="7" y1="10" x2="13" y2="10" />
+                                    <line x1="7" y1="13" x2="11" y2="13" />
+                                </svg></span><span class="nd-text"><span class="nd-title">API Docs</span><span
+                                    class="nd-desc">Full REST
+                                    &amp; WebSocket API reference</span></span></a>
+                        <a href="user-guide.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20"
+                                    fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <circle cx="10" cy="10" r="7" />
+                                    <line x1="10" y1="9" x2="10" y2="14" />
+                                    <circle cx="10" cy="6.5" r="0.8" fill="#22c55e" stroke="none" />
+                                </svg></span><span class="nd-text"><span class="nd-title">User Guide</span><span
+                                    class="nd-desc">Step-by-step tutorials and guides</span></span></a>
+                        <a href="whitepaper.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20"
+                                    fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <rect x="3" y="2" width="14" height="16" rx="1.5" />
+                                    <line x1="6" y1="6" x2="14" y2="6" />
+                                    <line x1="6" y1="9" x2="14" y2="9" />
+                                    <line x1="6" y1="12" x2="11" y2="12" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Whitepaper</span><span
+                                    class="nd-desc">Read the
+                                    EMIRATESWAP whitepaper</span></span></a>
+                    </div>
+                </div>
+                <a class="nav-card-item" href="overview.html">
+                    <span class="nav-card-badge"><svg viewBox="0 0 18 12" fill="none">
+                            <rect x="0.5" y="0.5" width="17" height="11" rx="2" stroke="#fff" stroke-width="1.2" />
+                            <rect x="1.5" y="4" width="5" height="3" rx="0.5" fill="#fff" />
+                        </svg></span>
+                    Our card <span class="caret">▾</span>
+                </a>
+            </div>
+
+            <div class="nav-right" id="nav-right">
+
+                <!-- LOGGED OUT (shown by default) -->
+                <div id="nav-auth-buttons" style="display:flex; align-items:center; gap:14px;">
+                    <a class="btn-login" href="login.html">Log In</a>
+                    <a class="btn-signup" href="signup.html">Sign Up</a>
+                </div>
+
+                <!-- LOGGED IN (hidden by default) -->
+                <div id="nav-user-panel" style="display:none;">
+                    <div class="profile-dropdown">
+                        <div class="profile-avatar">
+                            <img src="https://i.pravatar.cc/100" alt="User" />
+                        </div>
+                        <div class="profile-menu">
+                            <div class="profile-section">
+                                <div class="profile-email" id="nav-user-email">johndoe@gmail.com</div>
+                                <div class="profile-uid">UID: 87452196</div>
+                                <div class="profile-status-row">
+                                    <span class="profile-badge vip">VIP</span>
+                                    <span class="profile-badge unverified">Unverified</span>
+                                </div>
+                            </div>
+                            <div class="profile-section">
+                                <a href="overview.html" class="profile-link">Wallet</a>
+                                <a href="#" class="profile-link">Settings</a>
+                                <a href="#" class="profile-link">Security</a>
+                                <a href="#" class="profile-link">Identity Verification</a>
+                                <a href="#" class="profile-link">Referral Program</a>
+                                <a href="#" class="profile-link">API Management</a>
+                            </div>
+                            <div class="profile-section">
+                                <a href="#" class="profile-link logout">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- HAMBURGER -->
+            <button class="nav-hamburger" id="nav-hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </div>
+
+    <div class="page-wrapper">
+        <div class="page-header">
+            <span class="page-label">Earn</span>
+            <h1>Launchpad</h1>
+            <p>Participate in new token launches and early-stage projects</p>
+        </div>
+
+        <div class="content">
+            <div class="content-section">
+                <h2>Upcoming Launches</h2>
+                <p>Discover and participate in the most promising new token projects on EMIRATESWAP Launchpad.</p>
+            </div>
+
+            <div class="content-section">
+                <h2>Features</h2>
+                <ul>
+                    <li>Curated token projects</li>
+                    <li>Guaranteed allocation opportunities</li>
+                    <li>Fair participation system</li>
+                    <li>Community voting on projects</li>
+                    <li>Exclusive early-bird discounts</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <h2>How to Participate</h2>
+                <p>Hold EMIRATESWAP tokens to gain allocation rights in upcoming launches. The more you hold, the higher
+                    your allocation.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="live-support">
+        <div class="ls-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z" />
+            </svg>
+        </div>
+        <span>Live Support</span>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 EMIRATESWAP. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

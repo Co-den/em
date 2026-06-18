@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trading Bot | EMIRATESWAP</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        body {
+            padding-top: 64px;
+        }
+
+        .page-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 40px 100px;
+        }
+
+        /* Hero */
+        .tb-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .tb-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            border-radius: 100px;
+            padding: 5px 14px;
+            font-size: 12px;
+            color: #22c55e;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .tb-hero h1 {
+            font-size: clamp(32px, 4vw, 52px);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+        }
+
+        .tb-hero p {
+            font-size: 15px;
+            color: #888;
+            line-height: 1.7;
+            margin-bottom: 32px;
+            max-width: 460px;
+        }
+
+        .tb-btn-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-green {
+            background: #22c55e;
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.15s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-green:hover {
+            background: #16a34a;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #2a2a2a;
+            color: #ccc;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 12px 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline:hover {
+            border-color: #444;
+            color: #fff;
+        }
+
+        .tb-hero-visual {
+            background: #0d0d0d;
+            border: 1px solid #1e1e1e;
+            border-radius: 16px;
+            padding: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tb-hero-visual::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 70% 30%,
+                    rgba(34, 197, 94, 0.06),
+                    transparent 70%);
+            pointer-events: none;
+        }
+
+        .bot-stat-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .bot-stat {
+            background: #111;
+            border: 1px solid #1a1a1a;
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .bot-stat-label {
+            font-size: 11px;
+            color: #555;
+            margin-bottom: 4px;
+        }
+
+        .bot-stat-val {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .bot-stat-val.green {
+            color: #22c55e;
+        }
+
+        .bot-chart-mock {
+            height: 120px;
+            background: #0a0a0a;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bot-chart-mock svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .bot-running {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            font-size: 13px;
+            color: #888;
+        }
+
+        .bot-running-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        /* Bot types */
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #22c55e;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-sub {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 48px;
+            max-width: 560px;
+        }
+
+        .bot-types-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 80px;
+        }
+
+        .bot-card {
+            background: #0d0d0d;
+            border: 1px solid #1e1e1e;
+            border-radius: 14px;
+            padding: 28px;
+            transition:
+                border-color 0.2s,
+                transform 0.2s;
+            cursor: pointer;
+        }
+
+        .bot-card:hover {
+            border-color: #22c55e;
+            transform: translateY(-3px);
+        }
+
+        .bot-card-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .bot-card-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: #22c55e;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+        }
+
+        .bot-card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .bot-card-desc {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.65;
+        }
+
+        .bot-card-tag {
+            display: inline-block;
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-size: 11px;
+            color: #888;
+            margin-top: 12px;
+        }
+
+        .bot-card-tag.popular {
+            background: rgba(34, 197, 94, 0.1);
+            border-color: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+        }
+
+        /* How it works */
+        .how-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+
+        .how-step {
+            text-align: center;
+        }
+
+        .how-step-num {
+            width: 40px;
+            height: 40px;
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: #22c55e;
+            margin: 0 auto 16px;
+        }
+
+        .how-step-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .how-step-desc {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .how-connector {
+            display: flex;
+            align-items: flex-start;
+            padding-top: 20px;
+        }
+
+        .how-connector svg {
+            width: 24px;
+            height: 24px;
+            stroke: #2a2a2a;
+            fill: none;
+            stroke-width: 2;
+            margin-top: 0;
+        }
+
+        /* Stats banner */
+        .stats-banner {
+            background: #0d0d0d;
+            border: 1px solid #1e1e1e;
+            border-radius: 16px;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 80px;
+            text-align: center;
+        }
+
+        .stat-item-val {
+            font-size: 28px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .stat-item-val span {
+            color: #22c55e;
+        }
+
+        .stat-item-label {
+            font-size: 13px;
+            color: #555;
+        }
+
+        /* CTA */
+        .tb-cta {
+            background: linear-gradient(135deg, #0d1a0d, #0d0d0d);
+            border: 1px solid #1e3a1e;
+            border-radius: 16px;
+            padding: 56px;
+            text-align: center;
+        }
+
+        .tb-cta h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .tb-cta p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 28px;
+        }
+
+        @media (max-width: 900px) {
+            .tb-hero {
+                grid-template-columns: 1fr;
+            }
+
+            .tb-hero-visual {
+                display: none;
+            }
+
+            .bot-types-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .how-steps {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stats-banner {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .bot-types-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-banner {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="navbar-container">
+        <nav class="navbar" id="navbar-home">
+            <a class="nav-logo" href="index.html">
+                <span class="nav-logo-icon">
+                    <svg viewBox="0 0 44 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="13" cy="13" r="11" stroke="#fff" stroke-width="3.5" />
+                        <circle cx="31" cy="13" r="11" stroke="#fff" stroke-width="3.5" />
+                    </svg>
+                </span>
+                <span class="nav-logo-name">EMIRATESWAP</span>
+            </a>
+
+            <div class="nav-links">
+                <div class="nav-item" data-has-dropdown>
+                    <span class="nav-item-label">Trading <span class="caret">▾</span></span>
+                    <div class="nav-dropdown nav-dropdown--rich">
+                        <a href="market.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <line x1="4" y1="16" x2="4" y2="10" />
+                                    <line x1="10" y1="16" x2="10" y2="4" />
+                                    <line x1="16" y1="16" x2="16" y2="8" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Markets</span><span
+                                    class="nd-desc">View the
+                                    latest crypto prices and volume</span></span></a>
+                        <a href="swap.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <circle cx="10" cy="10" r="7" />
+                                    <circle cx="10" cy="10" r="2.5" fill="#22c55e" stroke="none" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Swap</span><span
+                                    class="nd-desc">Quick
+                                    conversion,
+                                    zero trading fees, no slippage</span></span></a>
+                        <a href="spot.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <circle cx="10" cy="10" r="7" />
+                                    <line x1="7" y1="10" x2="13" y2="10" />
+                                    <line x1="10" y1="7" x2="10" y2="13" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Spot</span><span
+                                    class="nd-desc">Buy
+                                    and sell
+                                    crypto with ease</span></span></a>
+                        <a href="futures.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M10 2l2.4 4.8 5.3.8-3.85 3.75.91 5.3L10 14.1l-4.76 2.55.91-5.3L2.3 7.6l5.3-.8z" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Margin</span><span
+                                    class="nd-desc">Trade with
+                                    leverage</span></span></a>
+                        <a href="tournament.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20"
+                                    fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path
+                                        d="M10 2l2.4 4.8 5.3.8-3.85 3.75.91 5.3L10 14.1l-4.76 2.55.91-5.3L2.3 7.6l5.3-.8z" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Tournament</span><span
+                                    class="nd-desc">Increase
+                                    your trading volume</span></span>
+                        </a>
+                    </div>
+                </div>
+                <div class="nav-item" data-has-dropdown>
+                    <span class="nav-item-label">Futures <span class="caret">▾</span></span>
+                    <div class="nav-dropdown nav-dropdown--rich">
+                        <a href="usdt-futures.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20"
+                                    fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polyline points="2,14 7,9 11,12 18,5" />
+                                    <polyline points="14,5 18,5 18,9" />
+                                </svg></span><span class="nd-text"><span class="nd-title">USDT-M Futures</span><span
+                                    class="nd-desc">Linear
+                                    perpetual &amp; delivery contracts</span></span></a>
+                        <a href="coin-futures.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20"
+                                    fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <circle cx="10" cy="10" r="7" />
+                                    <polyline points="10,6 10,10 13,13" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Coin-M Futures</span><span
+                                    class="nd-desc">Inverse
+                                    perpetual &amp; delivery contracts</span></span></a>
+                        <a href="options.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <rect x="3" y="8" width="14" height="9" rx="1.5" />
+                                    <path d="M7 8V6a3 3 0 0 1 6 0v2" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Options</span><span
+                                    class="nd-desc">European-style
+                                    BTC &amp; ETH options</span></span></a>
+                    </div>
+                </div>
+                <div class="nav-item" data-has-dropdown>
+                    <span class="nav-item-label">Tools <span class="caret">▾</span></span>
+                    <div class="nav-dropdown nav-dropdown--rich">
+                        <a href="tradingbot.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20"
+                                    fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <rect x="3" y="3" width="6" height="6" rx="1" />
+                                    <rect x="11" y="3" width="6" height="6" rx="1" />
+                                    <rect x="3" y="11" width="6" height="6" rx="1" />
+                                    <rect x="11" y="11" width="6" height="6" rx="1" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Trading Bot</span><span
+                                    class="nd-desc">Automate
+                                    your trading strategy 24/7</span></span></a>
+                        <a href="copy-trading.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20"
+                                    fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <circle cx="7" cy="10" r="4" />
+                                    <circle cx="13" cy="10" r="4" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Copy Trading</span><span
+                                    class="nd-desc">Follow
+                                    and copy top traders automatically</span></span></a>
+                        <a href="api.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <rect x="2" y="4" width="16" height="12" rx="2" />
+                                    <polyline points="2,7 10,12 18,7" />
+                                </svg></span><span class="nd-text"><span class="nd-title">API</span><span
+                                    class="nd-desc">Build
+                                    and
+                                    integrate with our REST API</span></span>
+                        </a>
+                    </div>
+                </div>
+                <div class="nav-item" data-has-dropdown>
+                    <span class="nav-item-label">Earn <span class="caret">▾</span></span>
+                    <div class="nav-dropdown nav-dropdown--rich">
+                        <a href="staking.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <circle cx="10" cy="10" r="7" />
+                                    <polyline points="10,6 10,10 13,13" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Staking</span><span
+                                    class="nd-desc">Stake assets
+                                    and earn passive rewards</span></span></a>
+                        <a href="savings.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <rect x="2" y="5" width="16" height="12" rx="2" />
+                                    <line x1="2" y1="9" x2="18" y2="9" />
+                                    <line x1="6" y1="14" x2="8" y2="14" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Savings</span><span
+                                    class="nd-desc">Flexible and
+                                    fixed savings plans</span></span></a>
+                        <a href="launchpad.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20"
+                                    fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polygon
+                                        points="10,2 12.5,7.5 18.5,8.5 14.25,12.6 15.3,18.5 10,15.6 4.7,18.5 5.75,12.6 1.5,8.5 7.5,7.5" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Launchpad</span><span
+                                    class="nd-desc">Participate
+                                    in new token launches</span></span></a>
+                    </div>
+                </div>
+                <div class="nav-item" data-has-dropdown>
+                    <span class="nav-item-label">Documentation <span class="caret">▾</span></span>
+                    <div class="nav-dropdown nav-dropdown--rich">
+                        <a href="api.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20" fill="none"
+                                    stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <rect x="4" y="2" width="12" height="16" rx="1.5" />
+                                    <line x1="7" y1="7" x2="13" y2="7" />
+                                    <line x1="7" y1="10" x2="13" y2="10" />
+                                    <line x1="7" y1="13" x2="11" y2="13" />
+                                </svg></span><span class="nd-text"><span class="nd-title">API Docs</span><span
+                                    class="nd-desc">Full REST
+                                    &amp; WebSocket API reference</span></span></a>
+                        <a href="user-guide.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20"
+                                    fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <circle cx="10" cy="10" r="7" />
+                                    <line x1="10" y1="9" x2="10" y2="14" />
+                                    <circle cx="10" cy="6.5" r="0.8" fill="#22c55e" stroke="none" />
+                                </svg></span><span class="nd-text"><span class="nd-title">User Guide</span><span
+                                    class="nd-desc">Step-by-step tutorials and guides</span></span></a>
+                        <a href="whitepaper.html" class="nd-row"><span class="nd-icon"><svg viewBox="0 0 20 20"
+                                    fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round">
+                                    <rect x="3" y="2" width="14" height="16" rx="1.5" />
+                                    <line x1="6" y1="6" x2="14" y2="6" />
+                                    <line x1="6" y1="9" x2="14" y2="9" />
+                                    <line x1="6" y1="12" x2="11" y2="12" />
+                                </svg></span><span class="nd-text"><span class="nd-title">Whitepaper</span><span
+                                    class="nd-desc">Read the
+                                    EMIRATESWAP whitepaper</span></span></a>
+                    </div>
+                </div>
+                <a class="nav-card-item" href="overview.html">
+                    <span class="nav-card-badge"><svg viewBox="0 0 18 12" fill="none">
+                            <rect x="0.5" y="0.5" width="17" height="11" rx="2" stroke="#fff" stroke-width="1.2" />
+                            <rect x="1.5" y="4" width="5" height="3" rx="0.5" fill="#fff" />
+                        </svg></span>
+                    Our card <span class="caret">▾</span>
+                </a>
+            </div>
+
+            <div class="nav-right" id="nav-right">
+            
+                <!-- LOGGED OUT (shown by default) -->
+                <div id="nav-auth-buttons" style="display:flex; align-items:center; gap:14px;">
+                    <a class="btn-login" href="login.html">Log In</a>
+                    <a class="btn-signup" href="signup.html">Sign Up</a>
+                </div>
+            
+                <!-- LOGGED IN (hidden by default) -->
+                <div id="nav-user-panel" style="display:none;">
+                    <div class="profile-dropdown">
+                        <div class="profile-avatar">
+                            <img src="https://i.pravatar.cc/100" alt="User" />
+                        </div>
+                        <div class="profile-menu">
+                            <div class="profile-section">
+                                <div class="profile-email" id="nav-user-email">johndoe@gmail.com</div>
+                                <div class="profile-uid">UID: 87452196</div>
+                                <div class="profile-status-row">
+                                    <span class="profile-badge vip">VIP</span>
+                                    <span class="profile-badge unverified">Unverified</span>
+                                </div>
+                            </div>
+                            <div class="profile-section">
+                                <a href="overview.html" class="profile-link">Wallet</a>
+                                <a href="#" class="profile-link">Settings</a>
+                                <a href="#" class="profile-link">Security</a>
+                                <a href="#" class="profile-link">Identity Verification</a>
+                                <a href="#" class="profile-link">Referral Program</a>
+                                <a href="#" class="profile-link">API Management</a>
+                            </div>
+                            <div class="profile-section">
+                                <a href="#" class="profile-link logout">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+            </div>
+            <!-- HAMBURGER -->
+            <button class="nav-hamburger" id="nav-hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </div>
+
+    <div class="page-wrap">
+        <!-- HERO -->
+        <div class="tb-hero">
+            <div>
+                <div class="tb-hero-badge">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="#22c55e">
+                        <circle cx="6" cy="6" r="6" />
+                    </svg>
+                    Automated Trading
+                </div>
+                <h1>Let the Bot<br />Trade For You</h1>
+                <p>
+                    Set up your strategy once and let our intelligent trading bot
+                    execute orders 24/7 — even while you sleep. No coding required.
+                </p>
+                <div class="tb-btn-row">
+                    <a href="signup.html" class="btn-green">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round">
+                            <polygon points="5 3 19 12 5 21 5 3" />
+                        </svg>
+                        Start a Bot
+                    </a>
+                    <a href="#how" class="btn-outline">How it works</a>
+                </div>
+            </div>
+            <div class="tb-hero-visual">
+                <div class="bot-stat-row">
+                    <div class="bot-stat">
+                        <div class="bot-stat-label">Total Profit</div>
+                        <div class="bot-stat-val green">+$1,284.50</div>
+                    </div>
+                    <div class="bot-stat">
+                        <div class="bot-stat-label">Win Rate</div>
+                        <div class="bot-stat-val">68.4%</div>
+                    </div>
+                    <div class="bot-stat">
+                        <div class="bot-stat-label">Active Bots</div>
+                        <div class="bot-stat-val">3</div>
+                    </div>
+                    <div class="bot-stat">
+                        <div class="bot-stat-label">Trades Today</div>
+                        <div class="bot-stat-val green">47</div>
+                    </div>
+                </div>
+                <div class="bot-chart-mock">
+                    <svg viewBox="0 0 300 120" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#22c55e" stop-opacity=".3" />
+                                <stop offset="100%" stop-color="#22c55e" stop-opacity="0" />
+                            </linearGradient>
+                        </defs>
+                        <path
+                            d="M0,90 L20,80 L40,85 L60,65 L80,70 L100,50 L120,55 L140,40 L160,45 L180,30 L200,35 L220,20 L240,25 L260,15 L280,10 L300,8 L300,120 L0,120 Z"
+                            fill="url(#cg)" />
+                        <path
+                            d="M0,90 L20,80 L40,85 L60,65 L80,70 L100,50 L120,55 L140,40 L160,45 L180,30 L200,35 L220,20 L240,25 L260,15 L280,10 L300,8"
+                            fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div class="bot-running">
+                    <span class="bot-running-dot"></span> Grid Bot BTC/USDT — Running
+                </div>
+            </div>
+        </div>
+
+        <!-- BOT TYPES -->
+        <div style="margin-bottom: 48px">
+            <div class="section-label">Bot Strategies</div>
+            <h2 class="section-h2">Choose Your Strategy</h2>
+            <p class="section-sub">
+                Pick from multiple bot types designed for different market conditions
+                and risk levels.
+            </p>
+        </div>
+        <div class="bot-types-grid">
+            <div class="bot-card">
+                <div class="bot-card-icon">
+                    <svg viewBox="0 0 24 24">
+                        <line x1="3" y1="12" x2="21" y2="12" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <line x1="3" y1="18" x2="21" y2="18" />
+                    </svg>
+                </div>
+                <div class="bot-card-title">Grid Bot</div>
+                <div class="bot-card-desc">
+                    Automatically buys low and sells high within a price range. Perfect
+                    for sideways markets.
+                </div>
+                <span class="bot-card-tag popular">Most Popular</span>
+            </div>
+            <div class="bot-card">
+                <div class="bot-card-icon">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                        <polyline points="16 7 22 7 22 13" />
+                    </svg>
+                </div>
+                <div class="bot-card-title">DCA Bot</div>
+                <div class="bot-card-desc">
+                    Dollar-cost averaging bot that buys at regular intervals to reduce
+                    timing risk over time.
+                </div>
+                <span class="bot-card-tag">Low Risk</span>
+            </div>
+            <div class="bot-card">
+                <div class="bot-card-icon">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                </div>
+                <div class="bot-card-title">Martingale Bot</div>
+                <div class="bot-card-desc">
+                    Doubles position size after a loss to recover faster when the market
+                    reverses.
+                </div>
+                <span class="bot-card-tag">Advanced</span>
+            </div>
+            <div class="bot-card">
+                <div class="bot-card-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M18 20V10" />
+                        <path d="M12 20V4" />
+                        <path d="M6 20v-6" />
+                    </svg>
+                </div>
+                <div class="bot-card-title">Signal Bot</div>
+                <div class="bot-card-desc">
+                    Executes trades based on TradingView signals or custom webhook
+                    triggers automatically.
+                </div>
+                <span class="bot-card-tag">Custom</span>
+            </div>
+            <div class="bot-card">
+                <div class="bot-card-icon">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="2" y="3" width="20" height="14" rx="2" />
+                        <line x1="8" y1="21" x2="16" y2="21" />
+                        <line x1="12" y1="17" x2="12" y2="21" />
+                    </svg>
+                </div>
+                <div class="bot-card-title">Arbitrage Bot</div>
+                <div class="bot-card-desc">
+                    Detects and exploits price differences across trading pairs for
+                    risk-controlled profits.
+                </div>
+                <span class="bot-card-tag">Pro</span>
+            </div>
+            <div class="bot-card">
+                <div class="bot-card-icon">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83" />
+                    </svg>
+                </div>
+                <div class="bot-card-title">Scalping Bot</div>
+                <div class="bot-card-desc">
+                    High-frequency bot that takes many small profits throughout the day
+                    in volatile markets.
+                </div>
+                <span class="bot-card-tag">High Frequency</span>
+            </div>
+        </div>
+
+        <!-- HOW IT WORKS -->
+        <div id="how" style="margin-bottom: 48px">
+            <div class="section-label">Process</div>
+            <h2 class="section-h2">How It Works</h2>
+            <p class="section-sub">
+                Get your first bot running in under 5 minutes.
+            </p>
+        </div>
+        <div class="how-steps" style="margin-bottom: 80px">
+            <div class="how-step">
+                <div class="how-step-num">1</div>
+                <div class="how-step-title">Choose a Bot</div>
+                <div class="how-step-desc">
+                    Select the strategy that matches your trading style and risk
+                    tolerance.
+                </div>
+            </div>
+            <div class="how-step">
+                <div class="how-step-num">2</div>
+                <div class="how-step-title">Configure Parameters</div>
+                <div class="how-step-desc">
+                    Set your price range, investment amount, and profit targets.
+                </div>
+            </div>
+            <div class="how-step">
+                <div class="how-step-num">3</div>
+                <div class="how-step-title">Launch</div>
+                <div class="how-step-desc">
+                    Activate the bot with one click. It starts trading immediately.
+                </div>
+            </div>
+            <div class="how-step">
+                <div class="how-step-num">4</div>
+                <div class="how-step-title">Monitor & Earn</div>
+                <div class="how-step-desc">
+                    Track performance in real time. Adjust or stop anytime.
+                </div>
+            </div>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats-banner">
+            <div>
+                <div class="stat-item-val">$<span>2.4B+</span></div>
+                <div class="stat-item-label">Total Bot Volume</div>
+            </div>
+            <div>
+                <div class="stat-item-val"><span>180K+</span></div>
+                <div class="stat-item-label">Active Bots</div>
+            </div>
+            <div>
+                <div class="stat-item-val"><span>98.9%</span></div>
+                <div class="stat-item-label">Uptime</div>
+            </div>
+            <div>
+                <div class="stat-item-val"><span>6</span></div>
+                <div class="stat-item-label">Bot Strategies</div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="tb-cta">
+            <h2>Ready to automate your trading?</h2>
+            <p>
+                Create an account and launch your first bot in minutes. No experience
+                needed.
+            </p>
+            <a href="signup.html" class="btn-green" style="margin: 0 auto; width: fit-content">Get Started Free</a>
+        </div>
+    </div>
+
+    <div class="live-support">
+        <div class="ls-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
+            </svg>
+        </div>
+        <span>Live support</span>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
